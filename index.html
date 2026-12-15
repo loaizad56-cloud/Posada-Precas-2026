@@ -570,10 +570,11 @@ function render(){
 
 const board=$('#board');
 function tween(el,from,to){
-  if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.firstChild?el.firstChild.nodeValue=to:el.textContent=to;return}
-  const t0=performance.now(),dur=700;
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(from+(to-from)*(1-(1-k)**3));if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=v;else el.textContent=v;if(k<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
+  const set=v=>{if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=v;else el.textContent=v};
+  clearInterval(el._tw);
+  if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){set(to);return}
+  const t0=Date.now(),dur=700;
+  el._tw=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/dur);set(Math.round(from+(to-from)*(1-(1-k)**3)));if(k>=1)clearInterval(el._tw)},30);
 }
 const ord=n=>n+'.º';
 let feedSeen=null,feedNote={};
