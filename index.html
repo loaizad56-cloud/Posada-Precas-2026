@@ -192,6 +192,57 @@ body.live{overflow:hidden}
 .file{position:relative;overflow:hidden;display:inline-grid;place-items:center}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.snow,.rays,header::after{display:none}.emb .spin,.lr,.lr .fill{transition:none;animation:none}.dlt,.lr.hit,.card.pop::after,.mv b,.hero.swap .hin,.onair i{animation:none}.nl.on{animation:none;opacity:0}}
+/* ---- Proyección v5 ---- */
+#live{background:#020a06}
+.lbg{background:radial-gradient(1400px 800px at 75% 30%,#0e3a25 0%,transparent 55%),radial-gradient(1000px 700px at 0% 100%,#0a2a1a 0%,transparent 60%),linear-gradient(160deg,#04140c,#010402 70%)}
+.lbg::after{background:linear-gradient(180deg,#02080599,#020805cc)}
+.ltop{padding:2vh 2.6vw;border-bottom:1px solid #c9d3cf26}
+.evt{text-transform:none;letter-spacing:.02em;font-size:clamp(18px,3vh,36px)}
+.onair{letter-spacing:.06em;text-transform:none}
+.stage{grid-template-columns:minmax(0,64fr) minmax(0,36fr);gap:2vw;padding:2.4vh 2.6vw 2.4vh}
+.tower{order:1}
+.side{order:2;display:grid;grid-template-rows:auto minmax(0,1fr);gap:2vh;min-height:0}
+.thead{text-transform:none;letter-spacing:.04em;font-size:clamp(13px,1.8vh,20px)}
+.lr .who{text-transform:none;letter-spacing:.01em;font-size:calc(var(--h)*.4)}
+.lr .pts{font-size:calc(var(--h)*.74)}
+.lr{background:linear-gradient(90deg,#0c1c15f2,#07110ce6);border-color:#c9d3cf1a}
+.lr .fill{height:100%;top:0;bottom:auto;background:linear-gradient(90deg,#1fe07f00,#1fe07f1f);border-right:2px solid #1fe07f66;box-shadow:none}
+.lr.first .fill{background:linear-gradient(90deg,#1fe07f10,#1fe07f40);border-right-color:#c8ffe2}
+.lr .flare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,#d9ffeacc 50%,transparent 65%);transform:translateX(-110%)}
+.lr.hit .flare{animation:flare .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes flare{to{transform:translateX(110%)}}
+.lr.hit{animation:hit 1.2s}
+@keyframes hit{0%{box-shadow:0 0 0 2px #fff,0 0 60px #1fe07faa}100%{box-shadow:none}}
+/* líder compacto */
+.hero{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;justify-content:stretch;min-height:0;padding:2.4vh 1.6vw;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.hero::before{background:linear-gradient(90deg,#020805cc 0%,#02080555 45%,#020805ee 100%)}
+.emb{position:relative;left:auto;top:auto;transform:none;width:100%;opacity:1;z-index:2}
+.himg.on~.emb{display:block}
+.hero.pulse .emb{animation:pulse .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes pulse{30%{transform:scale(1.08);filter:drop-shadow(0 0 60px #1fe07f)}}
+.hin{padding:0 0 0 1.4vw}
+.hk{text-transform:none;letter-spacing:.04em;font-size:clamp(13px,1.8vh,20px)}
+.hname{text-transform:none;font-size:clamp(22px,4.4vh,60px)}
+.hscore span{font-size:clamp(56px,12vh,160px)}
+.hscore small{text-transform:none;letter-spacing:.04em}
+.hgap{font-size:clamp(14px,1.9vh,22px)}
+/* minuto a minuto */
+.feed{position:relative;display:flex;flex-direction:column;min-height:0;border:1px solid #c9d3cf1f;background:linear-gradient(180deg,#07130df2,#030a06e6);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+.feed h3{margin:0;padding:1.6vh 1.4vw 1.2vh;font:700 clamp(15px,2.2vh,26px) Rajdhani,Inter,sans-serif;color:#cfe0d8;border-bottom:1px solid #c9d3cf1f;display:flex;justify-content:space-between;align-items:baseline}
+.feed h3 small{font:600 clamp(12px,1.6vh,18px) Rajdhani,Inter,sans-serif;color:var(--mute)}
+.feed ol{list-style:none;margin:0;padding:0;overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 1vw;align-items:center;padding:1.3vh 1.4vw;border-bottom:1px solid #c9d3cf12}
+.feed li time{font:600 clamp(13px,1.7vh,19px) Teko,sans-serif;color:var(--mute);padding-top:.15em;grid-row:span 2}
+.feed li b{font:700 clamp(16px,2.4vh,28px) Rajdhani,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed li strong{font:600 clamp(26px,4vh,48px)/1 Teko,sans-serif;color:var(--em);padding-top:.1em;grid-row:span 2;text-align:right}
+.feed li strong.neg{color:#ff7b86}
+.feed li span{font:600 clamp(13px,1.8vh,20px) Rajdhani,Inter,sans-serif;color:#9fb2a9}
+.feed li span.up{color:#8dffc4}.feed li span.top{color:#fff}
+.feed li.new{animation:feedin .7s cubic-bezier(.2,.9,.2,1) both;background:linear-gradient(90deg,#1fe07f2a,transparent 70%)}
+@keyframes feedin{from{opacity:0;transform:translateY(-100%)}}
+.feed .none{color:var(--mute);font:600 clamp(14px,2vh,22px) Rajdhani,Inter,sans-serif;padding:2vh 1.4vw;display:block;border:0}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.tower{order:2}.side{order:1;grid-template-rows:auto}.feed{display:none}.hero{max-height:none;grid-template-columns:minmax(0,28%) minmax(0,1fr);padding:1.6vh 3vw}.hscore span{font-size:56px}.hname{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.lr.hit .flare,.hero.pulse .emb,.feed li.new{animation:none}}
 </style>
 </head>
 <body>
@@ -266,9 +317,14 @@ body.live{overflow:hidden}
     <div class="lctl"><button id="bFull">Pantalla completa</button><button id="bBack">Volver</button></div>
   </div>
   <div class="stage">
-    <div class="hero" id="hero">
-      <div class="himg" id="himg"></div>
-      <svg class="emb" aria-hidden="true" viewBox="0 0 512 512">
+    <div class="tower">
+      <div class="thead"><span>Lugar</span><span>Mesa</span><span></span><span>Puntos</span></div>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="side">
+      <div class="hero" id="hero">
+        <div class="himg" id="himg"></div>
+        <svg class="emb" aria-hidden="true" viewBox="0 0 512 512">
 <defs>
 <linearGradient id="ch2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#cfd8d4"/><stop offset=".5" stop-color="#5d6a64"/><stop offset=".62" stop-color="#eef5f1"/><stop offset="1" stop-color="#7d8b85"/></linearGradient>
 <radialGradient id="iron2" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#16251e"/><stop offset="1" stop-color="#040907"/></radialGradient>
@@ -287,19 +343,16 @@ body.live{overflow:hidden}
 <circle cx="256" cy="256" r="74" fill="none" stroke="#e8fff2" stroke-width="3" opacity=".6"/>
 <ellipse cx="236" cy="226" rx="24" ry="14" fill="#fff" opacity=".55" transform="rotate(-30 236 226)"/>
 </svg>
-      <div class="hin" id="hin">
-        <p class="hk" id="hK">Tabla de posiciones</p>
-        <div class="hname" id="hName">Que empiecen los juegos</div>
-        <div class="hscore"><span id="hPts">0</span><small>puntos</small></div>
-        <p class="hgap" id="hGap"></p>
+        <div class="hin" id="hin">
+          <p class="hk" id="hK">Tabla de posiciones</p>
+          <div class="hname" id="hName">Que empiecen los juegos</div>
+          <div class="hscore"><span id="hPts">0</span><small>puntos</small></div>
+          <p class="hgap" id="hGap"></p>
+        </div>
       </div>
-    </div>
-    <div class="tower">
-      <div class="thead"><span>Pos</span><span>Mesa</span><span></span><span>Puntos</span></div>
-      <div class="board" id="board"></div>
+      <div class="feed"><h3>Minuto a minuto <small id="feedN"></small></h3><ol id="feed"></ol></div>
     </div>
   </div>
-  <div class="ticker"><span>Último</span><span id="ticker"></span></div>
   <div class="nl" id="nl" aria-live="polite"><div><small>Nuevo líder</small><strong id="nlName"></strong></div></div>
 </section>
 
@@ -316,7 +369,7 @@ const KEY='precas-2026-local';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cssid=s=>window.CSS&&CSS.escape?CSS.escape(s):String(s).replace(/[^\w-]/g,'');
-const hhmm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+const hhmm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
 const card=id=>document.querySelector(`.card[data-id="${cssid(id)}"]`);
 
 // ---------- Estado ----------
@@ -522,6 +575,30 @@ function tween(el,from,to){
   const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(from+(to-from)*(1-(1-k)**3));if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=v;else el.textContent=v;if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
+const ord=n=>n+'.º';
+let feedSeen=null,feedNote={};
+function renderFeed(r){
+  const posNow=Object.fromEntries(r.map(m=>[m.id,m.pos]));
+  const hk=h=>h.key||(h.id+'@'+h.t);
+  const fresh=[];
+  if(feedSeen===null){feedSeen=new Set(S.hist.map(hk))}
+  else for(const h of S.hist){const k=hk(h);if(!feedSeen.has(k)){feedSeen.add(k);fresh.push(h)}}
+  for(const h of fresh){
+    const before=lastPos[h.id],now=posNow[h.id];
+    let txt='',cls='';
+    if(now===1&&before!==1&&r[0].score>0){txt='Toma el primer lugar';cls='top'}
+    else if(before&&now<before){txt='Sube al '+ord(now)+' lugar';cls='up'}
+    else if(before&&now>before){txt='Baja al '+ord(now)+' lugar'}
+    else if(now)txt='Se mantiene en '+ord(now)+' lugar';
+    feedNote[hk(h)]={txt,cls,isNew:true};
+  }
+  if(fresh.length){const he=$('#hero');he.classList.remove('pulse');void he.offsetWidth;he.classList.add('pulse')}
+  lastPos=posNow;
+  const items=S.hist.slice(-12).reverse();
+  $('#feedN').textContent=S.hist.length?S.hist.length+(S.hist.length===1?' jugada':' jugadas'):'';
+  $('#feed').innerHTML=items.length?items.map(h=>{const n=feedNote[hk(h)]||{};const c=n.isNew?' class="new"':'';n.isNew=false;return`<li${c}><time>${hhmm(h.t)}</time><b>${esc(h.name)}</b><strong class="${h.d<0?'neg':''}">${h.d>0?'+':''}${h.d}</strong><span class="${n.cls||''}">${n.txt||''}</span></li>`}).join(''):'<li class="none">Aquí aparecerá cada jugada en cuanto se capture.</li>';
+}
+let lastPos={};
 let prevPos={},heroKey='';
 function renderLive(r,mx){
   const n=r.length||1;
@@ -533,7 +610,7 @@ function renderLive(r,mx){
   r.forEach((m,i)=>{
     seen.add(m.id);
     let el=board.querySelector(`.lr[data-id="${cssid(m.id)}"]`);
-    if(!el){el=document.createElement('div');el.className='lr';el.dataset.id=m.id;el.innerHTML='<span class="pos"></span><span class="who"></span><span class="mv"></span><span class="pts">0</span><span class="fill"></span>';el.style.top=(i*h)+'px';el.style.setProperty('--dl',(i*.06)+'s');board.appendChild(el)}
+    if(!el){el=document.createElement('div');el.className='lr';el.dataset.id=m.id;el.innerHTML='<span class="fill"></span><span class="flare"></span><span class="pos"></span><span class="who"></span><span class="mv"></span><span class="pts">0</span>';el.style.top=(i*h)+'px';el.style.setProperty('--dl',(i*.06)+'s');board.appendChild(el)}
     el.style.top=(i*h)+'px';
     el.querySelector('.fill').style.width=(Math.max(0,m.score)/mx*100)+'%';
     el.querySelector('.pos').textContent=m.pos;
@@ -573,8 +650,7 @@ function renderLive(r,mx){
   const lid=started&&nFirst===1?lead.id:null;
   if(lid&&leader!==undefined&&lid!==leader&&document.body.classList.contains('live')){const nl=$('#nl');$('#nlName').textContent=lead.name;nl.classList.remove('on');void nl.offsetWidth;nl.classList.add('on')}
   if(lid||leader===undefined)leader=lid;
-  const last=S.hist.slice(-4).reverse();
-  $('#ticker').innerHTML=last.length?last.map(x=>`${esc(x.name)} ${x.d>0?'+':''}${x.d}`).join('  ·  '):'Que empiecen los juegos';
+  renderFeed(r);
 }
 const ro=new ResizeObserver(()=>render());ro.observe(board);
 
