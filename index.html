@@ -687,6 +687,13 @@ $('#grid').addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.matches('.free input')){const id=e.target.closest('.card').dataset.id;const v=Math.trunc(Number(e.target.value));if(v){add(id,v);e.target.value=''}}
   if(e.key==='Enter'&&e.target.matches('.nm'))e.target.blur();
 });
+const nmT={};
+$('#grid').addEventListener('input',e=>{
+  if(!e.target.matches('.nm'))return;
+  const id=e.target.closest('.card').dataset.id,v=e.target.value.trim().slice(0,40);
+  clearTimeout(nmT[id]);if(v)nmT[id]=setTimeout(()=>rename(id,v),450);
+});
+$('#tTitle').addEventListener('input',e=>{clearTimeout(nmT._t);const v=e.target.value.trim().slice(0,60);if(v)nmT._t=setTimeout(()=>saveCfg({title:v}),600)});
 $('#grid').addEventListener('change',e=>{
   if(!e.target.matches('.nm'))return;
   const id=e.target.closest('.card').dataset.id;
