@@ -188,6 +188,7 @@ body.live{overflow:hidden}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.hero{max-height:34vh}.emb{width:50%}.clock,.lctl button:first-child{display:none}.thead{display:none}}
 .cust label{display:block;font-size:14px;color:var(--mute);margin:10px 0 6px}
 .cust input[type=text]{width:100%;min-height:44px;border-radius:4px;border:1px solid var(--line);background:#030805;padding:0 10px;font-size:16px}
+.cust .prev.logo{background-size:contain;background-repeat:no-repeat}
 .cust .prev{margin-top:10px;height:90px;background:#030805 center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px}
 .file{position:relative;overflow:hidden;display:inline-grid;place-items:center}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -290,6 +291,10 @@ body.intro-on .stage,body.intro-on .ltop{opacity:0}
 #live.shake .stage{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 @media(prefers-reduced-motion:reduce){.intro.on{display:none}#fx{display:none}.impact.on{animation:none;opacity:1;transform:none}#live.shake .stage,.flash.on{animation:none}}
+.tlogo{height:clamp(28px,5vh,64px);width:auto;max-width:22vw;object-fit:contain}
+.ilogo{max-height:30vh;max-width:70vw;object-fit:contain;opacity:0;animation:titleIn 1.2s 1.9s cubic-bezier(.2,.9,.2,1) forwards}
+.intro.haslogo svg{display:none}
+.intro.haslogo .ilogo{animation-delay:.3s}
 </style>
 </head>
 <body>
@@ -346,6 +351,9 @@ body.intro-on .stage,body.intro-on .ltop{opacity:0}
       <label>Imagen de fondo de la presentación</label>
       <div class="row" style="margin-top:0"><span class="file"><button type="button" id="bImg">Subir imagen</button><input type="file" id="fImg" accept="image/*" aria-label="Subir imagen de fondo"></span><button id="bImgX" class="dan">Quitar</button></div>
       <div class="prev" id="imgPrev">Sin imagen, se usa el diseño original</div>
+      <label>Logotipo (PNG con fondo transparente funciona mejor)</label>
+      <div class="row" style="margin-top:0"><span class="file"><button type="button">Subir logotipo</button><input type="file" id="fLogo" accept="image/*" aria-label="Subir logotipo"></span><button id="bLogoX" class="dan">Quitar</button></div>
+      <div class="prev logo" id="logoPrev">Sin logotipo, se usa el emblema original</div>
     </div>
     <div class="box">
       <p class="tip">Para proyectar: abre la app en la laptop del proyector y presiona «Presentación en vivo». Quien capture puntos entra con el PIN desde su celular o tablet, y todo se actualiza al momento en todas las pantallas.</p>
@@ -364,6 +372,7 @@ body.intro-on .stage,body.intro-on .ltop{opacity:0}
       <g class="crk" fill="none" stroke="#b6ffd8" stroke-width="4" stroke-linecap="round"><path class="crk" d="M256 182 L268 140 L250 110 L262 70"/><path class="crk" d="M326 256 L370 266 L398 246 L440 258"/><path class="crk" d="M256 330 L244 372 L262 404 L250 444"/><path class="crk" d="M186 256 L142 246 L114 266 L72 254"/><path class="crk" d="M306 206 L340 172 L338 140"/><path class="crk" d="M206 306 L172 340 L174 372"/></g>
       <g class="core"><circle cx="256" cy="256" r="150" fill="url(#iglow)"/><circle cx="256" cy="256" r="74" fill="url(#iorb)"/></g>
     </svg>
+    <img class="ilogo" id="iLogo" alt="" hidden>
     <h1 id="introT">Precas 2026</h1>
     <p>Tabla en vivo</p>
   </div></div>
@@ -372,7 +381,7 @@ body.intro-on .stage,body.intro-on .ltop{opacity:0}
   <div class="snow" id="snow"></div>
   <div class="ltop">
     <div class="onair"><i></i>En vivo</div>
-    <div class="evt" id="evtL">Posada de Precas 2026</div>
+    <img class="tlogo" id="tLogo" alt="" hidden><div class="evt" id="evtL">Posada de Precas 2026</div>
     <div class="clock" id="clock"></div>
     <div class="lctl"><button id="bFull">Pantalla completa</button><button id="bBack">Volver</button></div>
   </div>
@@ -441,7 +450,7 @@ try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 if(!S)S=fresh();
 
 let mode='local';
-let cfg={round:0,bg:'',title:''},assets=null;           // 'local' | 'cloud'
+let cfg={round:0,bg:'',title:'',logo:''},assets=null;           // 'local' | 'cloud'
 let db=null,round=0,rawMesas=[],rawMoves=[],gotMesas=false,gotMoves=false;
 
 // ---------- Modo local (sin nube) ----------
@@ -488,7 +497,7 @@ async function startCloud(){
   let ever=false;
   fdb.ref('.info/connected').on('value',s=>{if(s.val()){ever=true;setSync('on','En vivo en todos los dispositivos')}else setSync(ever?'off':'wait',ever?'Sin conexión, reintentando…':'Conectando…')});
   const fail=()=>setSync('off','Se perdió la conexión');
-  db.doc('config/state').onSnapshot(s=>{const d=s.exists?s.data():{};cfg={round:Number(d.round)||0,bg:String(d.bg||''),title:String(d.title||'')};round=cfg.round;applyCfg();rebuild()},fail);
+  db.doc('config/state').onSnapshot(s=>{const d=s.exists?s.data():{};cfg={round:Number(d.round)||0,bg:String(d.bg||''),title:String(d.title||''),logo:String(d.logo||'')};round=cfg.round;applyCfg();rebuild()},fail);
   db.collection('mesas').orderBy('n').onSnapshot(q=>{
     rawMesas=q.docs.map(d=>({id:d.id,name:String(d.data().name||'Mesa'),n:d.data().n}));
     gotMesas=true;rebuild();
@@ -570,6 +579,11 @@ function applyCfg(){
   $('#himg').style.backgroundImage=bg;$('#himg').classList.toggle('on',!!u);
   const pv=$('#imgPrev');pv.style.backgroundImage=bg;pv.textContent=u?'':'Sin imagen, se usa el diseño original';
   $('#bImgX').disabled=!u;
+  const lg=okUrl(c.logo)?c.logo:'';
+  for(const id of ['#tLogo','#iLogo']){const im=$(id);if(lg){im.src=lg;im.hidden=false}else{im.removeAttribute('src');im.hidden=true}}
+  $('#intro').classList.toggle('haslogo',!!lg);
+  const lp=$('#logoPrev');lp.style.backgroundImage=lg?`url("${lg.replace(/["\\\n]/g,'')}")`:'';lp.textContent=lg?'':'Sin logotipo, se usa el emblema original';
+  $('#bLogoX').disabled=!lg;
 }
 async function saveCfg(next){
   if(mode==='cloud'){try{await db.doc('config/state').set({...cfg,...next})}catch(e){cloudErr(e)}return}
@@ -587,6 +601,9 @@ $('#fImg').addEventListener('change',async e=>{
   try{const u=await shrink(f);await saveCfg({bg:u});toast('Imagen lista')}catch(err){toast('No se pudo usar esa imagen')}
 });
 $('#bImgX').onclick=()=>saveCfg({bg:''});
+function shrinkPng(f){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/png'))};img.onerror=rej;img.src=URL.createObjectURL(f)})}
+$('#fLogo').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!f.type.startsWith('image/')){toast('Elige un archivo de imagen');return}toast('Preparando logotipo…');try{await saveCfg({logo:await shrinkPng(f)});toast('Logotipo listo')}catch(err){toast('No se pudo usar esa imagen')}});
+$('#bLogoX').onclick=()=>saveCfg({logo:''});
 // ---------- PIN para capturar ----------
 const PIN=String((window.PRECAS_CONFIG||{}).pin||'');
 function unlocked(){try{return !PIN||localStorage.getItem('precas-pin')===PIN}catch(e){return false}}
